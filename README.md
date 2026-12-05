@@ -69,7 +69,7 @@ Development seed accounts (`NODE_ENV!=production`, password = `SEED_DEMO_PASSWOR
 | `npm run db:migrate` / `db:deploy` / `db:seed` / `db:reset` | Prisma migrations and seeding |
 | `npm run assets` | regenerates logo variants, favicon, hero/category/product images from `design/source` |
 | `npm run assets:photos` | resizes the sample catalogue photos in `design/source/photos` into `public/images` (stock placeholders, see `docs/PHOTO-CREDITS.md`) |
-| `npm run assets:payment-icons` | regenerates the plain white payment icons shown in the footer (from `design/source/payments`; the TuQR mark is drawn in the script) |
+| `npm run assets:payment-icons` | regenerates the one-colour (logo gold) payment icons shown in the footer (from `design/source/payments`; the TuQR mark is drawn in the script) |
 | `npm run assets:payments` | regenerates the uniform payment-method badges (BNCTL, P24 ATM, TuQR, Mosan, T-Pay, COD) from `design/source/payments` (the TuQR badge is drawn in the script) |
 
 ## Project layout

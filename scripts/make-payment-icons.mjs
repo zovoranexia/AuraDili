@@ -1,13 +1,13 @@
-// Turns the five supplied payment logos (design/source/payments/*.png) plus a drawn TuQR mark into plain WHITE icons
-// (white artwork on a transparent background, all fitted into the same 256x256 box) for the dark footer.
-// Output: public/images/payments/{bank-bnctl,atm-p24,tuqr,mosan,tpay,cod}-white.webp
+// Turns the five supplied payment logos (design/source/payments/*.png) plus a drawn TuQR mark into plain one-colour icons:
+// artwork in the logo's gold gradient on a transparent background, all fitted into the same 256x256 box, for the dark footer.
+// Output: public/images/payments/{bank-bnctl,atm-p24,tuqr,mosan,tpay,cod}-gold.webp
 // Run: npm run assets:payment-icons   (optional: node scripts/make-payment-icons.mjs <preview.png> writes a sheet on navy)
 import sharp from 'sharp';
 import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
 const src = (f) => path.join(root, 'design/source/payments', f);
-const out = (n) => path.join(root, 'public/images/payments', `${n}-white.webp`);
+const out = (n) => path.join(root, 'public/images/payments', `${n}-gold.webp`);
 const BOX = 256, FIT = 212;
 
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -27,12 +27,24 @@ async function whiteFrom(input, alphaOf) {
 const lum = (r, g, b) => 0.299 * r + 0.587 * g + 0.114 * b;
 const sat = (r, g, b) => { const mx = Math.max(r, g, b); return mx === 0 ? 0 : (mx - Math.min(r, g, b)) / mx; };
 
-/** trim the empty margin, fit into FIT x FIT, centre on a transparent BOX x BOX canvas, write the webp */
+// the logo's gold: champagne -> gold -> rose-gold, running from the top-left to the bottom-right of each icon
+const STOPS = [[0xe9, 0xd3, 0xa0], [0xcd, 0xa9, 0x6c], [0xd9, 0xa7, 0x8e]];
+function goldAt(t) {
+  const k = Math.min(1, Math.max(0, t)) * (STOPS.length - 1), i = Math.min(STOPS.length - 2, Math.floor(k)), f = k - i;
+  return STOPS[i].map((c, n) => Math.round(c + (STOPS[i + 1][n] - c) * f));
+}
+
+/** trim the empty margin, fit into FIT x FIT, centre on a transparent BOX x BOX canvas, tint with the gold gradient, write the webp */
 async function finish(whitePng, name) {
   const trimmed = await sharp(whitePng).trim({ threshold: 2 }).png().toBuffer();
   const fitted = await sharp(trimmed).resize({ width: FIT, height: FIT, fit: 'inside', kernel: 'lanczos3' }).png().toBuffer();
-  await sharp({ create: { width: BOX, height: BOX, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
-    .composite([{ input: fitted, gravity: 'center' }]).webp({ quality: 95, alphaQuality: 100 }).toFile(out(name));
+  const { data, info } = await sharp({ create: { width: BOX, height: BOX, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+    .composite([{ input: fitted, gravity: 'center' }]).raw().toBuffer({ resolveWithObject: true });
+  for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+    const [r, g, b] = goldAt(((p % info.width) / info.width) * 0.65 + (Math.floor(p / info.width) / info.height) * 0.35);
+    data[i] = r; data[i + 1] = g; data[i + 2] = b; // alpha stays as drawn
+  }
+  await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).webp({ quality: 95, alphaQuality: 100 }).toFile(out(name));
 }
 
 // ---- ATM transfer (P24): everything that is not the white page (black, red) turns white; the yellow centre falls away,
@@ -97,4 +109,4 @@ if (process.argv[2]) {
   const tiles = await Promise.all(names.map(async (n, i) => ({ input: await sharp(out(n)).png().toBuffer(), left: pad + i * (BOX + gap), top: pad })));
   await sharp({ create: { width: W, height: H, channels: 4, background: '#12233A' } }).composite(tiles).png().toFile(process.argv[2]);
 }
-console.log('white payment icons generated');
+console.log('gold payment icons generated');
