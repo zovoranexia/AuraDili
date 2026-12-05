@@ -255,7 +255,7 @@
     "promo_label": "Oferta espesiál",
     "story_eyebrow": "Ami-nia istória",
     "story_title": "Hasa'e ita-nia estilu loron-loron.",
-    "story_text": "Aura Dili moris iha Dili ho domin ba moda ne'ebé simples, elegante no fásil atu hatais. Ami hili ho kuidadu peça ida-ida atu ita sente konfiante iha loron-loron.",
+    "story_text": "Aura Dili moris iha Dili ho domin ba moda ne'ebé simples, elegante no fásil atu hatais. Ami hili ho kuidadu sasán ida-idak atu halo ita-boot sente fiar-an loron-loron.",
     "story_p1_title": "Kualidade ne'ebé ita bele fiar",
     "story_p1_text": "Sasán hotu hili no verifika molok fa'an.",
     "story_p2_title": "Serbisu lokál",
@@ -540,11 +540,39 @@
     "login_required": "Tama ba konta atu uza lista hakarak",
     "added": "Aumenta ba lista hakarak"
   },
+  "about": {
+
+    "steps_eyebrow": "Oinsá hola",
+
+    "steps_title": "Kompra fasil iha pasu tolu",
+
+    "step1_title": "Hili ita-nia sasán",
+
+    "step1_text": "Haree koleksaun, hili tamañu no kór.",
+
+    "step2_title": "Selu ho métodu lokál",
+
+    "step2_text": "BNCTL, P24, TuQR, Mosan, T-Pay ka selu bainhira simu iha Dili.",
+
+    "step3_title": "Simu iha ita-nia fatin",
+
+    "step3_text": "Ami entrega lais iha Dili."
+
+  },
+
   "contact": {
     "title": "Kontaktu ami",
     "subtitle": "Iha pergunta kona-ba pedidu, tamañu ka pagamentu? Hakerek mai ami.",
     "info": "Informasaun kontaktu",
-    "hours": "Ami responde iha oras servisu (Dili, UTC+9). Ba pedidu urjente, uza WhatsApp.",
+    "hours": "Ami responde iha oras servisu (Dili, UTC+9). Ba pedidu urjente, uza WhatsApp.",
+
+    "call": "Telefone",
+
+    "address_title": "Enderesu",
+
+    "hours_title": "Oras servisu",
+
+    "form_title": "Haruka ami mensajen",
     "message": "Mensajen",
     "send": "Haruka mensajen",
     "sent": "Obrigadu! Ami simu ona ita-nia mensajen no sei responde lalais."

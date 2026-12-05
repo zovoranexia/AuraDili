@@ -540,11 +540,39 @@
     "login_required": "Masuk untuk memakai daftar favorit",
     "added": "Ditambahkan ke favorit"
   },
+  "about": {
+
+    "steps_eyebrow": "Cara kerja",
+
+    "steps_title": "Belanja mudah dalam tiga langkah",
+
+    "step1_title": "Pilih produk Anda",
+
+    "step1_text": "Jelajahi koleksi, lalu pilih ukuran dan warna.",
+
+    "step2_title": "Bayar dengan cara lokal",
+
+    "step2_text": "BNCTL, P24, TuQR, Mosan, T-Pay, atau bayar di tempat di Dili.",
+
+    "step3_title": "Terima di tempat Anda",
+
+    "step3_text": "Kami antar cepat di Dili."
+
+  },
+
   "contact": {
     "title": "Hubungi kami",
     "subtitle": "Ada pertanyaan tentang pesanan, ukuran, atau pembayaran? Tulis kepada kami.",
     "info": "Informasi kontak",
-    "hours": "Kami membalas pada jam kerja (Dili, UTC+9). Untuk hal mendesak, gunakan WhatsApp.",
+    "hours": "Kami membalas pada jam kerja (Dili, UTC+9). Untuk hal mendesak, gunakan WhatsApp.",
+
+    "call": "Telepon",
+
+    "address_title": "Alamat",
+
+    "hours_title": "Jam layanan",
+
+    "form_title": "Kirim pesan kepada kami",
     "message": "Pesan",
     "send": "Kirim pesan",
     "sent": "Terima kasih! Pesan Anda sudah kami terima dan akan segera dibalas."

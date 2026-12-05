@@ -12,8 +12,9 @@ const BADGES: { key: string; src: string }[] = [
 ];
 
 /**
- * "Payment methods" strip for the dark footer: logos only. Shows every method the admin has enabled; whether a method can
- * actually be chosen at checkout (receiving details filled in) is decided separately by the checkout.
+ * "Payment methods" row for the dark footer: the heading on the left, the logos in one line beside it (wrapping on phones).
+ * Logos only: shows every method the admin has enabled; whether a method can actually be chosen at checkout
+ * (receiving details filled in) is decided separately by the checkout.
  */
 export async function PaymentBadges({ methods }: { methods: { key: string; name: string }[] }) {
   const { t } = await getT();
@@ -22,12 +23,12 @@ export async function PaymentBadges({ methods }: { methods: { key: string; name:
   if (!items.length) return null;
 
   return (
-    <section aria-labelledby="footer-payments" className="mt-8">
-      <h3 id="footer-payments" className="mb-3.5 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+    <section aria-labelledby="footer-payments" className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
+      <h3 id="footer-payments" className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
         <span aria-hidden="true" className="h-px w-7 bg-gold/60" />
         {t('footer.payment_title')}
       </h3>
-      <ul className="grid max-w-[24rem] grid-cols-6 gap-2.5">
+      <ul className="flex flex-wrap justify-center gap-3">
         {items.map((b) => {
           const name = offered.get(b.key) ?? b.key;
           return (
@@ -41,7 +42,7 @@ export async function PaymentBadges({ methods }: { methods: { key: string; name:
                 height={128}
                 loading="lazy"
                 decoding="async"
-                className="aspect-square w-full rounded-[22.5%] shadow-[0_6px_14px_-8px_rgba(0,0,0,0.65)] transition duration-200 hover:-translate-y-0.5"
+                className="h-12 w-12 rounded-[22.5%] shadow-[0_6px_14px_-8px_rgba(0,0,0,0.65)] transition duration-200 hover:-translate-y-0.5"
               />
             </li>
           );

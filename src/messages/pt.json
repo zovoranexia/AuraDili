@@ -540,11 +540,39 @@
     "login_required": "Inicie sessão para usar a lista de desejos",
     "added": "Adicionado à lista de desejos"
   },
+  "about": {
+
+    "steps_eyebrow": "Como funciona",
+
+    "steps_title": "Comprar é simples, em três passos",
+
+    "step1_title": "Escolha os seus artigos",
+
+    "step1_text": "Explore a coleção e escolha o tamanho e a cor.",
+
+    "step2_title": "Pague de forma local",
+
+    "step2_text": "BNCTL, P24, TuQR, Mosan, T-Pay ou na entrega em Díli.",
+
+    "step3_title": "Receba onde estiver",
+
+    "step3_text": "Entregamos rapidamente em Díli."
+
+  },
+
   "contact": {
     "title": "Contacte-nos",
     "subtitle": "Tem dúvidas sobre encomendas, tamanhos ou pagamentos? Escreva-nos.",
     "info": "Informações de contacto",
-    "hours": "Respondemos em horário de expediente (Díli, UTC+9). Para pedidos urgentes, use o WhatsApp.",
+    "hours": "Respondemos em horário de expediente (Díli, UTC+9). Para pedidos urgentes, use o WhatsApp.",
+
+    "call": "Telefone",
+
+    "address_title": "Morada",
+
+    "hours_title": "Horário de atendimento",
+
+    "form_title": "Envie-nos uma mensagem",
     "message": "Mensagem",
     "send": "Enviar mensagem",
     "sent": "Obrigado! Recebemos a sua mensagem e responderemos em breve."

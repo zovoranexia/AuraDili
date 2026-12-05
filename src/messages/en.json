@@ -540,11 +540,39 @@
     "login_required": "Sign in to use your wishlist",
     "added": "Added to your wishlist"
   },
+  "about": {
+
+    "steps_eyebrow": "How it works",
+
+    "steps_title": "Shopping made simple in three steps",
+
+    "step1_title": "Choose your pieces",
+
+    "step1_text": "Browse the collection and pick your size and colour.",
+
+    "step2_title": "Pay the local way",
+
+    "step2_text": "BNCTL, P24, TuQR, Mosan, T-Pay, or cash on delivery in Dili.",
+
+    "step3_title": "Receive it at your door",
+
+    "step3_text": "We deliver fast in Dili."
+
+  },
+
   "contact": {
     "title": "Contact us",
     "subtitle": "Questions about orders, sizes or payments? Write to us.",
     "info": "Contact information",
-    "hours": "We reply during business hours (Dili, UTC+9). For urgent requests, use WhatsApp.",
+    "hours": "We reply during business hours (Dili, UTC+9). For urgent requests, use WhatsApp.",
+
+    "call": "Phone",
+
+    "address_title": "Address",
+
+    "hours_title": "Business hours",
+
+    "form_title": "Send us a message",
     "message": "Message",
     "send": "Send message",
     "sent": "Thank you! We received your message and will reply soon."

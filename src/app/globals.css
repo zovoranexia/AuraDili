@@ -80,6 +80,18 @@
 @keyframes btt-pulse { 0%, 100% { transform: scale(1.15); opacity: .35; } 50% { transform: scale(1.9); opacity: .75; } }
 @keyframes btt-bounce { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
 
+/* Manifesto words light up with scroll (--p is set by <ScrollWords />; fully visible when it is not). */
+.scroll-words { --p: 1; }
+.scroll-word { opacity: clamp(.18, calc(.18 + (var(--p) - var(--i)) * 10), 1); transition: opacity .25s linear; }
+
+/* Marquee of brand words: the track holds two identical halves, so moving it by -50% loops seamlessly. */
+/* Gold lettering with a soft halo and a slow band of light travelling through the letters. */
+.glow-text { background: linear-gradient(100deg, #B8925A 0%, #E9D3A0 28%, #FFF4D6 40%, #E9D3A0 52%, #D9A78E 76%, #B8925A 100%) 0 0 / 250% 100% repeat-x; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 14px rgba(201, 165, 106, .4)); animation: glow-sweep 9s linear infinite; }
+@keyframes glow-sweep { to { background-position: -250% 0; } }
+.marquee-track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
 /* Promo banner: a faint band of light crosses the card every few seconds. */
 .promo-sweep { animation: promo-sweep 7s ease-in-out 1.5s infinite; transform: translateX(-120%) skewX(-12deg); }
 @keyframes promo-sweep { 0% { transform: translateX(-120%) skewX(-12deg); } 35%, 100% { transform: translateX(620%) skewX(-12deg); } }
@@ -99,6 +111,8 @@
   .aura-loader .loader-bar { animation: none; }
   .animate-float-slow, .orbit, .orbit-rev, .btt-glow, .btt:hover .btt-arrow, .promo-sweep { animation: none; }
   .promo-sweep { display: none; }
+  .marquee-track, .glow-text { animation: none; }
+  .scroll-word { transition: none; }
   .btt-glow { opacity: .35; transform: scale(1.3); }
 }
 

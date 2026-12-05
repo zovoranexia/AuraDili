@@ -5,7 +5,7 @@ import { listCategories } from '@/server/catalog';
 import { Reveal } from '@/components/ui/motion';
 
 /** Line icon used on a category tile while the category has no photo yet (photos are uploaded in the admin). */
-const ICONS: Record<string, LucideIcon> = {
+export const CATEGORY_ICONS: Record<string, LucideIcon> = {
   dresses: Sparkles, tops: Shirt, bottoms: Layers, bags: ShoppingBag, shoes: Footprints, 'accessories-beauty': Gem,
 };
 
@@ -23,7 +23,7 @@ export async function CategoryStrip({ categories }: { categories: Awaited<Return
       </Reveal>
       <ul className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-6">
         {categories.map((c, i) => {
-          const Icon = ICONS[c.slug] ?? Tag;
+          const Icon = CATEGORY_ICONS[c.slug] ?? Tag;
           return (
             <Reveal as="li" key={c.id} delay={i * 70}>
               <Link href={`/shop?category=${c.slug}`} className="group relative block aspect-[4/5] overflow-hidden rounded-card bg-ink shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-soft">

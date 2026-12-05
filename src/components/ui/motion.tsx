@@ -55,3 +55,37 @@ export function Parallax({ children, speed = 0.2, className = '', style }: { chi
   }, [speed]);
   return <div ref={ref} className={`parallax ${className}`} style={style}>{children}</div>;
 }
+
+/**
+ * Manifesto text whose words light up one by one as it scrolls into view (scroll-linked, no layout shift).
+ * Without JavaScript, or with prefers-reduced-motion, every word is fully visible (see .scroll-words in globals.css).
+ */
+export function ScrollWords({ text, className = '' }: { text: string; className?: string }) {
+  const ref = useRef<HTMLParagraphElement | null>(null);
+  const words = text.split(/\s+/).filter(Boolean);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reduced()) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      const top = el.getBoundingClientRect().top;
+      // 0 when the paragraph's top is at 90% of the viewport height, 1 when it has travelled up to about 25%
+      const p = Math.min(1, Math.max(0, (vh * 0.9 - top) / (vh * 0.65)));
+      el.style.setProperty('--p', p.toFixed(3));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); if (raf) cancelAnimationFrame(raf); };
+  }, []);
+  return (
+    <p ref={ref} className={`scroll-words ${className}`}>
+      {words.map((w, i) => (
+        <span key={i} className="scroll-word" style={{ ['--i' as string]: ((i / words.length) * 0.9).toFixed(3) } as React.CSSProperties}>{w}{' '}</span>
+      ))}
+    </p>
+  );
+}

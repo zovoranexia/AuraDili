@@ -17,13 +17,14 @@ function star(cx: number, cy: number, outer: number, rotate: number) {
 export function Flag({ locale, className = 'h-7 w-7' }: { locale: Locale; className?: string }) {
   return (
     <span aria-hidden="true" className={`block shrink-0 overflow-hidden rounded-full ${className}`}>
-      <svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" className="h-full w-full" focusable="false">
+      {/* the round crop keeps the middle of the flag, except Timor-Leste: its star sits on the left, so show the left edge */}
+      <svg viewBox="0 0 60 40" preserveAspectRatio={locale === 'tet' ? 'xMinYMid slice' : 'xMidYMid slice'} className="h-full w-full" focusable="false">
         {locale === 'tet' ? (
           <>
             <rect width="60" height="40" fill="#DC241F" />
             <path d="M0 0 L36 20 L0 40Z" fill="#FFC726" />
             <path d="M0 0 L24 20 L0 40Z" fill="#000" />
-            <polygon points={star(8.5, 20, 6, 180)} fill="#fff" />
+            <polygon points={star(10, 20, 6.5, 180)} fill="#fff" />
           </>
         ) : locale === 'pt' ? (
           <>

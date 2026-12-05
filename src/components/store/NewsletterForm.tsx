@@ -29,7 +29,7 @@ export function NewsletterForm() {
       <label htmlFor="nl-email" className="sr-only">{t('footer.newsletter_placeholder')}</label>
       <div className="flex items-center rounded-full bg-white p-1 pl-4">
         <input id="nl-email" type="email" inputMode="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t('footer.newsletter_placeholder')} className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-taupe/70" />
-        <button type="submit" disabled={state === 'busy'} aria-label={t('footer.newsletter_btn')} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand text-white hover:bg-brand-dark disabled:opacity-60"><Send size={16} /></button>
+        <button type="submit" disabled={state === 'busy'} aria-label={t('footer.newsletter_btn')} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gold-sheen text-ink transition hover:brightness-105 disabled:opacity-60"><Send size={16} /></button>
       </div>
       {err ? <p role="alert" className="mt-2 text-xs text-red-300">{err}</p> : null}
     </form>
