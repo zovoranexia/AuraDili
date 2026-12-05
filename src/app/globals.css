@@ -80,6 +80,10 @@
 @keyframes btt-pulse { 0%, 100% { transform: scale(1.15); opacity: .35; } 50% { transform: scale(1.9); opacity: .75; } }
 @keyframes btt-bounce { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
 
+/* Promo banner: a faint band of light crosses the card every few seconds. */
+.promo-sweep { animation: promo-sweep 7s ease-in-out 1.5s infinite; transform: translateX(-120%) skewX(-12deg); }
+@keyframes promo-sweep { 0% { transform: translateX(-120%) skewX(-12deg); } 35%, 100% { transform: translateX(620%) skewX(-12deg); } }
+
 /* Slow orbit for the decorative rings in the hero. */
 .orbit { animation: orbit 70s linear infinite; }
 .orbit-rev { animation: orbit 95s linear infinite reverse; }
@@ -93,7 +97,8 @@
   .aura-loader .loader-logo { animation: none; clip-path: none; opacity: 1; transform: none; }
   .aura-loader .loader-glow { animation: none; opacity: 1; }
   .aura-loader .loader-bar { animation: none; }
-  .animate-float-slow, .orbit, .orbit-rev, .btt-glow, .btt:hover .btt-arrow { animation: none; }
+  .animate-float-slow, .orbit, .orbit-rev, .btt-glow, .btt:hover .btt-arrow, .promo-sweep { animation: none; }
+  .promo-sweep { display: none; }
   .btt-glow { opacity: .35; transform: scale(1.3); }
 }
 

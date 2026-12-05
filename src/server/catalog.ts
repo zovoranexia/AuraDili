@@ -112,6 +112,14 @@ export async function featuredProducts(locale: Locale, limit = 8) {
   });
   return withRatings(rows, locale);
 }
+/** Newest active products, skipping the ids already shown elsewhere on the page (e.g. the featured carousel). */
+export async function newArrivals(locale: Locale, limit = 4, excludeIds: number[] = []) {
+  const rows = await prisma.product.findMany({
+    where: { isActive: true, id: { notIn: excludeIds }, OR: [{ categoryId: null }, { category: { isActive: true } }] },
+    include: cardInclude, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], take: limit,
+  });
+  return withRatings(rows, locale);
+}
 async function withRatings(rows: CardRow[], locale: Locale) {
   const ratings = await ratingsFor(rows.map((r) => r.id));
   return rows.map((r) => toCard(r, locale, ratings));

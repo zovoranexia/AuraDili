@@ -207,7 +207,7 @@
     }
   },
   "nav": {
-    "home": "Uma",
+    "home": "Inísiu",
     "shop": "Loja",
     "categories": "Kategoria",
     "about": "Kona-ba ami",
@@ -246,7 +246,11 @@
     "categories_title": "Esplora ami-nia koleksaun",
     "categories_all": "Hare kategoria hotu",
     "featured_eyebrow": "Produtu destake",
-    "featured_title": "Ami-nia favoritu",
+    "featured_title": "Ami-nia favoritu",
+
+    "new_eyebrow": "Produtu foun",
+
+    "new_title": "Foin to'o mai",
     "view_all": "Hare hotu",
     "promo_label": "Oferta espesiál",
     "story_eyebrow": "Ami-nia istória",

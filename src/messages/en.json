@@ -246,7 +246,11 @@
     "categories_title": "Explore our collections",
     "categories_all": "View all categories",
     "featured_eyebrow": "Featured products",
-    "featured_title": "Our favourites",
+    "featured_title": "Our favourites",
+
+    "new_eyebrow": "New arrivals",
+
+    "new_title": "Just landed",
     "view_all": "View all",
     "promo_label": "Special offer",
     "story_eyebrow": "Our story",
