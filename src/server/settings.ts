@@ -7,9 +7,9 @@ export const DEFAULT_SETTINGS = {
     tagline: { tet: "Hasa'e ita-nia estilu loron-loron.", pt: 'Eleve o seu estilo todos os dias.', en: 'Elevate your everyday look.', id: 'Tingkatkan penampilan harianmu.' } as Record<string, string>,
     email: 'info@auradili.tl',
     // several numbers may be listed, separated by "/"; each becomes its own tel: link in the storefront
-    phone: '(+670) 74012434 / 76012434',
+    phone: '(+670) 73344556 / 77889900',
     // WhatsApp needs ONE number (used for the wa.me link)
-    whatsapp: '+670 7401 2434',
+    whatsapp: '+670 7334 4556',
     address: 'Dili, Timor-Leste',
     instagram: '', facebook: '', tiktok: '',
     returnDays: 7,
