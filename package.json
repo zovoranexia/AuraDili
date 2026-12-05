@@ -23,7 +23,8 @@
     "lint": "eslint .",
     "test:services": "tsx --tsconfig tests/tsconfig.json --env-file=.env --test tests/services.test.ts",
     "assets:payments": "node scripts/make-payment-badges.mjs",
-    "assets:photos": "node scripts/make-catalog-photos.mjs"
+    "assets:photos": "node scripts/make-catalog-photos.mjs",
+    "assets:payment-icons": "node scripts/make-payment-icons.mjs"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
