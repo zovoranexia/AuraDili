@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { ArrowRight, Gem, MapPin, ShieldCheck } from 'lucide-react';
 import { getT } from '@/lib/i18n';
 import { Parallax, Reveal } from '@/components/ui/motion';
-import { AuraMark } from './AuraMark';
 
 /** Parallax brand band: big emblem drifting behind the statement, three promises as glass cards. */
 export async function BrandStory() {
@@ -15,8 +14,9 @@ export async function BrandStory() {
   return (
     <section className="relative isolate mt-20 overflow-hidden bg-ink py-20 text-white md:py-28" aria-labelledby="story-title">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_30%,#24406A_0%,#12233A_55%,#0B1626_100%)]" />
-      <Parallax speed={0.22} className="pointer-events-none absolute -left-[8%] top-[4%] -z-10 w-[75%] max-w-[900px] opacity-[0.08]">
-        <AuraMark id="am-story" strokeWidth={1.3} className="h-auto w-full" />
+      <Parallax speed={0.22} className="pointer-events-none absolute left-[3%] top-[8%] -z-10">
+        <span className="absolute -left-20 top-10 h-72 w-72 rounded-full border border-gold/10" />
+        <span className="absolute left-6 top-32 h-40 w-40 rounded-full border border-gold/15" />
       </Parallax>
       <Parallax speed={-0.12} className="pointer-events-none absolute inset-0 -z-10">
         <span className="absolute right-[10%] top-[18%] h-52 w-52 rounded-full border border-gold/15" />

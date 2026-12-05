@@ -5,7 +5,6 @@ import { ArrowRight, ChevronLeft, ChevronRight, Headset, ShieldCheck, Truck } fr
 import { useT } from '@/components/I18nProvider';
 import { Parallax } from '@/components/ui/motion';
 import type { StoreBanner } from '@/lib/client/types';
-import { AuraMark } from './AuraMark';
 
 /**
  * Full-bleed navy hero with parallax layers. Slides come from the database (admin CMS banners):
@@ -45,9 +44,6 @@ export function HeroSlider({ banners }: { banners: StoreBanner[] }) {
     >
       {/* depth: base glow, giant faint emblem (slow), gold rings (medium), dust (fast) */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_72%_38%,#24406A_0%,#12233A_52%,#0B1626_100%)]" />
-      <Parallax speed={0.14} className="pointer-events-none absolute -right-[12%] top-[6%] -z-10 w-[88%] max-w-[1100px] opacity-[0.07] md:opacity-[0.09]">
-        <AuraMark id="am-hero-bg" draw="once" strokeWidth={1.4} className="h-auto w-full" />
-      </Parallax>
       <Parallax speed={0.3} className="pointer-events-none absolute inset-0 -z-10">
         <span className="absolute -left-24 top-[58%] h-72 w-72 rounded-full border border-gold/15" />
         <span className="absolute -left-10 top-[64%] h-44 w-44 rounded-full border border-gold/10" />
@@ -84,19 +80,39 @@ export function HeroSlider({ banners }: { banners: StoreBanner[] }) {
 
                 <div className="relative mx-auto w-full max-w-[240px] sm:max-w-[320px] md:max-w-[460px]" aria-hidden={b.image ? undefined : true}>
                   {b.image ? (
-                    <Parallax speed={-0.05}>
-                      <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[2rem] border border-gold/40 shadow-glow">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={b.image} alt="" className="h-full w-full object-cover" loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : 'auto'} />
-                        <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
+                    <div className="relative px-3 pb-6 pt-2">
+                      {/* the frame echoes the leaf of the logo: opposite corners are generously rounded */}
+                      <div aria-hidden="true" className="pointer-events-none absolute inset-x-3 bottom-6 top-2">
+                        <span className="absolute inset-0 -translate-x-3 translate-y-3 rounded-[1.25rem] rounded-br-[6rem] rounded-tl-[6rem] border border-gold/55 md:-translate-x-5 md:translate-y-5" />
+                        <span className="absolute -left-6 top-1/3 h-24 w-24 rounded-full bg-[radial-gradient(circle,rgba(217,167,142,.35),rgba(217,167,142,0)_70%)] blur-xl" />
                       </div>
-                    </Parallax>
+                      <Parallax speed={-0.05}>
+                        <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem] rounded-br-[6rem] rounded-tl-[6rem] shadow-[0_30px_60px_-24px_rgba(0,0,0,.7)] ring-1 ring-gold/40">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={b.image} alt="" className="h-full w-full object-cover object-top" loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : 'auto'} />
+                          <div className="absolute inset-0 bg-gradient-to-tr from-ink/55 via-transparent to-gold/10" />
+                        </div>
+                      </Parallax>
+                      {/* floating glass card, links to the slide's call to action */}
+                      <Link href={b.ctaUrl} tabIndex={active ? 0 : -1} className="glass animate-float-slow absolute -left-3 bottom-10 flex items-center gap-3 rounded-2xl !border-white/15 !bg-ink/75 py-2.5 pl-3 pr-4 shadow-[0_18px_40px_-16px_rgba(0,0,0,.7)] backdrop-blur-xl transition hover:!border-gold/60 sm:-left-8">
+                        <span className="grid h-10 w-10 place-items-center rounded-full bg-ink ring-1 ring-gold/40">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src="/images/brand/mark.png" alt="" width={405} height={155} className="h-auto w-6" />
+                        </span>
+                        <span className="text-xs leading-tight">
+                          <span className="block font-semibold text-white">{b.badge || 'Aura Dili'}</span>
+                          <span className="text-gold">{b.ctaLabel || t('hero.cta')} &rarr;</span>
+                        </span>
+                      </Link>
+                    </div>
                   ) : (
                     <div className="relative aspect-square">
                       <div className="orbit absolute inset-0 rounded-full border border-dashed border-gold/25" />
                       <div className="orbit-rev absolute inset-[9%] rounded-full border border-gold/20"><span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-gold shadow-[0_0_18px_4px_rgba(201,165,106,.6)]" /></div>
-                      <div className="absolute inset-[14%] grid place-items-center rounded-full bg-[radial-gradient(circle,rgba(201,165,106,.20),rgba(201,165,106,0)_70%)]">
-                        <AuraMark id={`am-hero-${i}`} draw="once" strokeWidth={2} className="animate-float-slow h-auto w-[104%] max-w-none" />
+                      <div className="absolute inset-[6%] grid place-items-center rounded-full bg-[radial-gradient(circle,rgba(201,165,106,.22),rgba(201,165,106,0)_68%)]">
+                        {/* the real emblem from the logo artwork */}
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/images/brand/mark.png" alt="" width={405} height={155} className="animate-float-slow h-auto w-[86%] drop-shadow-[0_8px_30px_rgba(201,165,106,.35)]" />
                       </div>
                     </div>
                   )}

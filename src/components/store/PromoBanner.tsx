@@ -3,7 +3,6 @@ import { ArrowRight } from 'lucide-react';
 import { getT } from '@/lib/i18n';
 import type { StoreBanner } from '@/server/storefront';
 import { Parallax, Reveal } from '@/components/ui/motion';
-import { AuraMark } from './AuraMark';
 
 /** Mid-page promotional banner (managed in the admin CMS, placement PROMO): gold-sheen card with the offer on navy. */
 export async function PromoBanner({ banner }: { banner: StoreBanner | undefined }) {
@@ -27,7 +26,8 @@ export async function PromoBanner({ banner }: { banner: StoreBanner | undefined 
               <img src={banner.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-center [mask-image:linear-gradient(to_right,transparent,black_30%)]" />
             ) : (
               <Parallax speed={0.12} className="absolute inset-0 grid place-items-center">
-                <AuraMark id="am-promo" strokeWidth={1.8} className="h-auto w-[78%] max-w-[420px] opacity-90" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/brand/mark.png" alt="" width={405} height={155} loading="lazy" className="h-auto w-[80%] max-w-[400px] drop-shadow-[0_8px_30px_rgba(201,165,106,.3)]" />
               </Parallax>
             )}
           </div>

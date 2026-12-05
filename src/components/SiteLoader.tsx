@@ -1,12 +1,11 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { AuraMark } from '@/components/store/AuraMark';
 
-const MIN_MS = 1900; // long enough to see the emblem being drawn
+const MIN_MS = 1900; // long enough to see the logo being revealed
 const KEY = 'ad-splash-seen';
 
 /**
- * Brand splash screen: the emblem is drawn stroke by stroke, then the wordmark fades in.
+ * Brand splash screen: the real Aura Dili logo is revealed with a soft gold light sweep on navy.
  * Shown once per browser session (an inline script in <head> sets `loader-skip` on <html> for repeat views, so there is no flash).
  * The CSS animation in globals.css hides it by itself after ~3.2 s even if this component never hydrates.
  */
@@ -32,12 +31,10 @@ export function SiteLoader() {
   if (state === 'gone') return null;
   return (
     <div className={`aura-loader no-print${state === 'done' ? ' is-done' : ''}`} role="img" aria-label="Aura Dili" aria-busy={state === 'show'}>
-      <div className="flex flex-col items-center px-6">
-        <AuraMark id="am-loader" draw="loader" strokeWidth={2.2} className="h-auto w-[min(62vw,300px)]" />
-        <div className="loader-word mt-5 text-center">
-          <p className="font-serif text-[2.6rem] font-medium leading-none tracking-wide text-sheen sm:text-6xl">Aura Dili</p>
-          <p className="mt-3 text-[11px] uppercase tracking-[0.34em] text-gold/80">Elevate your everyday look</p>
-        </div>
+      <div className="relative flex flex-col items-center px-6">
+        <span aria-hidden="true" className="loader-glow absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-[58%] rounded-full" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/brand/logo-full.png" alt="" width={760} height={380} className="loader-logo relative h-auto w-[min(78vw,420px)]" />
         <div className="loader-bar mt-8 h-px w-40 opacity-80" />
       </div>
     </div>

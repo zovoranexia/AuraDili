@@ -5,7 +5,6 @@ import { normalizePhone } from '@/lib/phone';
 import type { StoreConfig } from '@/server/storefront';
 import { Logo } from './Logo';
 import { TikTokIcon } from './Icons';
-import { AuraMark } from './AuraMark';
 import { NewsletterForm } from './NewsletterForm';
 import { PhoneLinks } from './PhoneLinks';
 import { PaymentBadges } from './PaymentBadges';
@@ -25,9 +24,6 @@ export async function Footer({ store, paymentMethods }: { store: StoreConfig['st
   return (
     <footer className="no-print relative mt-24 overflow-x-clip text-cream/90">
       <div className="bg-ink" style={{ borderTopLeftRadius: '50% 56px', borderTopRightRadius: '50% 56px' }}>
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 top-14 overflow-hidden opacity-[0.06]">
-          <AuraMark id="am-footer" strokeWidth={1.2} className="absolute -bottom-6 -left-[6%] h-auto w-[60%] max-w-[760px]" />
-        </div>
         <div className="container-x relative grid gap-10 pb-10 pt-20 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.4fr] sm:pr-[4.75rem] min-[1384px]:pr-6">
           <div>
             <Logo variant="full" className="h-32 w-auto" />

@@ -39,8 +39,23 @@ const crop = (r) => sharp(logoSrc).extract(r).toBuffer();
 // Full lock-up (emblem + wordmark + tagline) and wordmark without the tagline
 await (await transparent(await crop(region(290, 180, 1050, 560)))).png().toFile(pub('images/brand/logo-full.png'));
 await (await transparent(await crop(region(290, 180, 1050, 485)))).png().toFile(pub('images/brand/logo-wordmark.png'));
-// Sun + leaf emblem (design/source/mark.svg, redrawn in the logo's line style) used by the loader, favicon and app icons
-await sharp(src('mark.svg'), { density: 600 }).resize({ width: 1040 }).png().toFile(pub('images/brand/mark.png'));
+// Sun + waves + leaf emblem, cut from the original artwork (never redrawn): the letters below it are erased and the
+// waves that run off to the left towards the "A" fade out softly. Used by the hero, backgrounds, favicon and app icons.
+{
+  const R = region(520, 184, 960, 352);
+  const { data, info } = await (await transparent(await crop(R))).raw().toBuffer({ resolveWithObject: true });
+  const FEATHER = 90;                    // px of fade on the left edge
+  const ERASE = { x: 770 - R.left, y: 326 - R.top }; // top of the "D" of "Dili" starts here
+  for (let y = 0; y < info.height; y++) {
+    for (let x = 0; x < info.width; x++) {
+      const i = (y * info.width + x) * 4 + 3;
+      if (x >= ERASE.x && y >= ERASE.y) { data[i] = 0; continue; }
+      if (x < FEATHER) data[i] = Math.round(data[i] * (x / FEATHER) ** 1.5);
+    }
+  }
+  await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } })
+    .trim({ threshold: 2 }).png().toFile(pub('images/brand/mark.png'));
+}
 
 // Favicon / PWA icons: emblem centred on a navy rounded square
 async function icon(size, { radius = 0.22, inner = 0.62 } = {}) {
