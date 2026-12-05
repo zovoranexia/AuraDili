@@ -1,0 +1,110 @@
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/cormorant-garamond/400-italic.css';
+@import '@fontsource/cormorant-garamond/500-italic.css';
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/500.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { @apply bg-cream text-ink font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-serif text-ink; }
+  ::selection { background: #E9D3A0; color: #12233A; }
+  :focus-visible { outline: 2px solid #C9A56A; outline-offset: 2px; }
+}
+
+@layer components {
+  /* Buttons */
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand text-white hover:bg-brand-dark hover:shadow-soft; }
+  .btn-dark { @apply btn bg-ink text-white hover:bg-ink-soft hover:shadow-soft; }
+  .btn-gold { @apply btn bg-gold-sheen text-ink shadow-glow hover:-translate-y-0.5 hover:brightness-105; }
+  .btn-outline { @apply btn border border-brand text-brand hover:bg-brand-soft; }
+  .btn-outline-light { @apply btn border border-gold/60 text-gold hover:bg-gold/10; }
+  .btn-ghost { @apply btn text-taupe hover:bg-cream-deep; }
+  .btn-danger { @apply btn bg-red-700 text-white hover:bg-red-800; }
+  .btn-sm { @apply px-3.5 py-1.5 text-xs; }
+  .btn-block { @apply w-full; }
+
+  /* Forms */
+  .label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-taupe; }
+  .input { @apply w-full rounded-xl border border-cream-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-taupe/60 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/25 disabled:bg-cream-deep; }
+  .input-error { @apply border-red-500 focus:border-red-500 focus:ring-red-200; }
+  .field-error { @apply mt-1 text-xs text-red-700; }
+
+  /* Surfaces */
+  .card { @apply rounded-card bg-white shadow-card; }
+  .pill { @apply inline-flex items-center rounded-full border border-gold/50 bg-white/70 px-3 py-1 text-xs font-medium text-brand; }
+  .badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  .eyebrow { @apply flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-dark; }
+  .eyebrow::before { content: ''; @apply block h-px w-8 bg-gold; }
+  .eyebrow-light { @apply text-gold; }
+  .container-x { @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6; }
+  .text-sheen { @apply bg-gold-sheen bg-clip-text text-transparent; }
+  .glass { @apply border border-white/10 bg-white/[0.06] backdrop-blur-md; }
+}
+
+/* ------------------------------------------------------------------ motion */
+
+/* Scroll reveal: elements start hidden only when JS is available (class "js" is set by an inline script before first paint). */
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--reveal-delay, 0ms); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+/* Parallax layers are moved by <Parallax /> through the --py custom property. */
+.parallax { transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
+
+/* Brand loader: the emblem is drawn stroke by stroke, then the wordmark fades in.
+   It always hides itself (CSS fallback after 3.2 s) even if JS fails. */
+.aura-loader { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 42%, #1C3150 0%, #12233A 55%, #0B1626 100%); animation: loader-out .7s ease 3.2s forwards; }
+.aura-loader.is-done { animation: loader-out .6s ease forwards; }
+.loader-skip .aura-loader { display: none; }
+.aura-loader .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.5s cubic-bezier(.5,.1,.2,1) forwards; }
+.aura-loader .draw.d2 { animation-delay: .25s; }
+.aura-loader .draw.d3 { animation-delay: .5s; }
+.aura-loader .draw.d4 { animation-delay: .75s; }
+.aura-loader .loader-word { opacity: 0; animation: fade-in 1s ease .9s forwards; }
+.aura-loader .loader-bar { background: linear-gradient(90deg, transparent, #C9A56A, transparent); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fade-in { to { opacity: 1; } }
+@keyframes loader-out { to { opacity: 0; visibility: hidden; } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+
+/* Slow orbit for the decorative rings in the hero. */
+.orbit { animation: orbit 70s linear infinite; }
+.orbit-rev { animation: orbit 95s linear infinite reverse; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+
+/* The hero emblem is drawn once, slowly, when the page appears. */
+.draw-once { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.6s cubic-bezier(.5,.1,.2,1) .3s forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .parallax { transform: none; will-change: auto; }
+  .aura-loader { animation-duration: .01s; animation-delay: .4s; }
+  .aura-loader .draw, .draw-once { animation: none; stroke-dashoffset: 0; }
+  .aura-loader .loader-word { animation: none; opacity: 1; }
+  .aura-loader .loader-bar { animation: none; }
+  .animate-float-slow, .orbit, .orbit-rev { animation: none; }
+}
+
+/* Prose for CMS pages (rendered from a light markdown subset) */
+.prose-cms h2 { @apply mt-6 mb-2 text-2xl; }
+.prose-cms p { @apply my-3 leading-relaxed text-taupe; }
+.prose-cms ul { @apply my-3 list-disc space-y-1 pl-5 text-taupe; }
+.prose-cms ol { @apply my-3 list-decimal space-y-1.5 pl-5 text-taupe; }
+.prose-cms strong { @apply font-semibold text-ink; }
+.prose-cms a { @apply text-brand underline; }
+
+@media print {
+  .no-print { display: none !important; }
+  .aura-loader { display: none !important; }
+  body { background: #fff; }
+}
